@@ -1,0 +1,407 @@
+/* ==========================================================
+   QARZ DAFTAR — ULTRA PREMIUM FINTECH GLASSMORPHISM
+   ========================================================== */
+
+:root {
+    --bg-dark: #0B0F19;
+    --glass-bg: rgba(22, 30, 46, 0.75);
+    --glass-border: rgba(255, 255, 255, 0.1);
+    
+    --accent-blue: #6366F1;
+    --accent-green: #10B981;
+    --accent-red: #F43F5E;
+    
+    --text-main: #F8FAFC;
+    --text-muted: #94A3B8;
+    
+    --input-bg: rgba(15, 23, 42, 0.6);
+    --radius-xl: 24px;
+    --radius-md: 14px;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+}
+
+body {
+    background-color: var(--bg-dark);
+    color: var(--text-main);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px 14px;
+    position: relative;
+    overflow-x: hidden;
+}
+
+/* Fon effekti uchun doiralar */
+.glow-sphere {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(90px);
+    z-index: 0;
+    opacity: 0.5;
+}
+
+.sphere-1 {
+    width: 280px;
+    height: 280px;
+    background: #6366F1;
+    top: -50px;
+    left: -50px;
+}
+
+.sphere-2 {
+    width: 250px;
+    height: 250px;
+    background: #10B981;
+    bottom: -40px;
+    right: -40px;
+}
+
+.app-viewport {
+    width: 100%;
+    max-width: 440px;
+    z-index: 1;
+}
+
+/* Glassmorphism Card */
+.glass-card {
+    background: var(--glass-bg);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid var(--glass-border);
+    border-radius: var(--radius-xl);
+    padding: 28px 22px;
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+}
+
+.hidden {
+    display: none !important;
+}
+
+/* Brand Area */
+.brand-header {
+    text-align: center;
+    margin-bottom: 24px;
+}
+
+.app-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 52px;
+    height: 52px;
+    background: linear-gradient(135deg, #6366F1 0%, #4F46E5 100%);
+    border-radius: 16px;
+    font-size: 24px;
+    margin-bottom: 12px;
+    box-shadow: 0 10px 20px rgba(99, 102, 241, 0.3);
+}
+
+.brand-header h1 {
+    font-size: 24px;
+    font-weight: 800;
+    letter-spacing: -0.5px;
+}
+
+.brand-header p {
+    font-size: 13px;
+    color: var(--text-muted);
+    margin-top: 6px;
+}
+
+/* Google Auth Box */
+.google-auth-box {
+    display: flex;
+    justify-content: center;
+    margin: 20px 0;
+}
+
+.custom-divider {
+    position: relative;
+    text-align: center;
+    margin: 22px 0;
+}
+
+.custom-divider::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 0;
+    right: 0;
+    height: 1px;
+    background: var(--glass-border);
+}
+
+.custom-divider span {
+    position: relative;
+    background: #121826;
+    padding: 0 10px;
+    font-size: 10px;
+    font-weight: 700;
+    color: var(--text-muted);
+    letter-spacing: 0.5px;
+}
+
+/* Input Fields */
+.input-box {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin-bottom: 12px;
+}
+
+.input-box label {
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+input {
+    width: 100%;
+    padding: 13px 15px;
+    background: var(--input-bg);
+    border: 1px solid var(--glass-border);
+    border-radius: var(--radius-md);
+    color: #FFFFFF;
+    font-size: 14px;
+    outline: none;
+    transition: all 0.2s ease;
+}
+
+input:focus {
+    border-color: var(--accent-blue);
+    box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.25);
+}
+
+.form-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+}
+
+/* Buttons */
+.btn {
+    width: 100%;
+    padding: 13px;
+    border: none;
+    border-radius: var(--radius-md);
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: transform 0.15s ease, box-shadow 0.2s ease;
+}
+
+.btn:active {
+    transform: scale(0.98);
+}
+
+.btn-glow {
+    background: linear-gradient(135deg, #6366F1 0%, #4338CA 100%);
+    color: #FFFFFF;
+    box-shadow: 0 8px 20px rgba(99, 102, 241, 0.35);
+}
+
+.btn-save {
+    background: linear-gradient(135deg, #10B981 0%, #059669 100%);
+    color: #FFFFFF;
+    box-shadow: 0 8px 20px rgba(16, 185, 129, 0.3);
+}
+
+/* Dashboard Header */
+.dashboard-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-bottom: 16px;
+    border-bottom: 1px solid var(--glass-border);
+    margin-bottom: 16px;
+}
+
+.profile-chip {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.avatar {
+    width: 42px;
+    height: 42px;
+    background: linear-gradient(135deg, #6366F1, #10B981);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 800;
+    font-size: 16px;
+}
+
+.online-tag {
+    font-size: 11px;
+    color: var(--accent-green);
+    font-weight: 600;
+}
+
+.profile-details h3 {
+    font-size: 15px;
+    font-weight: 700;
+}
+
+.btn-logout {
+    background: rgba(244, 63, 94, 0.1);
+    border: 1px solid rgba(244, 63, 94, 0.2);
+    color: var(--accent-red);
+    padding: 7px 12px;
+    border-radius: 10px;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+/* Stats Row */
+.stats-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+.stat-box {
+    background: rgba(15, 23, 42, 0.4);
+    border: 1px solid var(--glass-border);
+    padding: 12px 14px;
+    border-radius: var(--radius-md);
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.stat-box span {
+    font-size: 11px;
+    color: var(--text-muted);
+}
+
+.stat-box strong {
+    font-size: 16px;
+    font-weight: 800;
+}
+
+.stat-box.highlight strong {
+    color: var(--accent-green);
+}
+
+/* Inner Form Box */
+.inner-form-box {
+    background: rgba(15, 23, 42, 0.5);
+    border: 1px solid var(--glass-border);
+    border-radius: var(--radius-md);
+    padding: 16px;
+    margin-bottom: 20px;
+}
+
+.inner-form-box h4, .list-title h4 {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-bottom: 12px;
+}
+
+/* Debt List */
+.debt-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    max-height: 280px;
+    overflow-y: auto;
+}
+
+.debt-item {
+    background: rgba(15, 23, 42, 0.6);
+    border: 1px solid var(--glass-border);
+    border-radius: var(--radius-md);
+    padding: 12px 14px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.debt-item.expired {
+    background: rgba(244, 63, 94, 0.1);
+    border-color: rgba(244, 63, 94, 0.3);
+}
+
+.debt-info {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.phone-num {
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.amount-num {
+    font-size: 13px;
+    color: var(--accent-green);
+    font-weight: 800;
+}
+
+.expired .amount-num {
+    color: var(--accent-red);
+}
+
+.date-info {
+    font-size: 11px;
+    color: var(--text-muted);
+}
+
+.expired .date-info {
+    color: var(--accent-red);
+    font-weight: 700;
+}
+
+.actions {
+    display: flex;
+    gap: 6px;
+}
+
+.action-btn {
+    padding: 7px 11px;
+    border-radius: 8px;
+    border: none;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    text-decoration: none;
+}
+
+.btn-sms {
+    background: rgba(99, 102, 241, 0.2);
+    color: #818CF8;
+}
+
+.btn-sms:hover {
+    background: var(--accent-blue);
+    color: #FFFFFF;
+}
+
+.btn-del {
+    background: rgba(244, 63, 94, 0.15);
+    color: var(--accent-red);
+}
+
+.btn-del:hover {
+    background: var(--accent-red);
+    color: #FFFFFF;
+}

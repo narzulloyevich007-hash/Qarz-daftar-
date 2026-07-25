@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Qarz Daftar — Financial Dashboard</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    
+    <!-- Google Auth -->
+    <script src="https://accounts.google.com/gsi/client" async defer></script>
+</head>
+<body>
+
+    <!-- Orqa fondagi gradient nurlar -->
+    <div class="glow-sphere sphere-1"></div>
+    <div class="glow-sphere sphere-2"></div>
+
+    <main class="app-viewport">
+        <!-- AUTH SECTION -->
+        <div id="auth-section" class="glass-card auth-card">
+            <div class="brand-header">
+                <div class="app-icon">⚡</div>
+                <h1>Qarz Daftar</h1>
+                <p>Mijozlar bilan hisob-kitobni zamonaviy va xavfsiz boshqaring</p>
+            </div>
+
+            <!-- Google Login Container -->
+            <div class="google-auth-box">
+                <div id="g_id_onload"
+                     data-client_id="859187314562-4j09d693l6oql13aebt9g7b8r0bllqf6.apps.googleusercontent.com"
+                     data-callback="handleCredentialResponse"
+                     data-auto_prompt="false">
+                </div>
+                <div class="g_id_signin" 
+                     data-type="standard" 
+                     data-shape="pill" 
+                     data-theme="outline" 
+                     data-text="signin_with" 
+                     data-size="large" 
+                     data-logo_alignment="left">
+                </div>
+            </div>
+
+            <div class="custom-divider">
+                <span>YOKI ISMINGIZ BILING KIRING</span>
+            </div>
+
+            <!-- Guest Form -->
+            <form id="guest-login-form" onsubmit="loginAsGuest(event)">
+                <div class="input-box">
+                    <input type="text" id="guest-name" placeholder="Ismingizni kiriting..." required autocomplete="off">
+                </div>
+                <button type="submit" class="btn btn-glow">
+                    Tizimga kirish ➔
+                </button>
+            </form>
+        </div>
+
+        <!-- DASHBOARD SECTION -->
+        <div id="dashboard" class="glass-card dashboard-card hidden">
+            <!-- Header -->
+            <header class="dashboard-header">
+                <div class="profile-chip">
+                    <div class="avatar" id="user-avatar">S</div>
+                    <div class="profile-details">
+                        <span class="online-tag">● Onlayn</span>
+                        <h3 id="user-name">Sotuvchi</h3>
+                    </div>
+                </div>
+                <button id="logout-btn" onclick="logout()" class="btn-logout" title="Chiqish">
+                    Chiqish 🚪
+                </button>
+            </header>
+
+            <!-- Stat Summary Cards -->
+            <div class="stats-row">
+                <div class="stat-box">
+                    <span>Qarzdorlar</span>
+                    <strong id="debt-count">0 ta</strong>
+                </div>
+                <div class="stat-box highlight">
+                    <span>Holat</span>
+                    <strong>Aktiv 🚀</strong>
+                </div>
+            </div>
+
+            <!-- Qarz Formasi -->
+            <div class="inner-form-box">
+                <h4>➕ Yangi qarz yozish</h4>
+                <form id="debt-form">
+                    <div class="input-box">
+                        <label>Mijoz telefoni</label>
+                        <input type="tel" id="phone" placeholder="+998 90 123 45 67" required>
+                    </div>
+                    <div class="form-grid">
+                        <div class="input-box">
+                            <label>Summa (so'm)</label>
+                            <input type="number" id="amount" placeholder="100 000" required>
+                        </div>
+                        <div class="input-box">
+                            <label>To'lov muddati</label>
+                            <input type="date" id="dueDate" required>
+                        </div>
+                    </div>
+                    <button type="submit" class="btn btn-save">
+                        + Qarzni Saqlash
+                    </button>
+                </form>
+            </div>
+
+            <!-- Qarzdorlar Ro'yxati -->
+            <div class="list-section">
+                <div class="list-title">
+                    <h4>📋 Qarzdorlar Ro'yxati</h4>
+                </div>
+                <ul id="debt-list" class="debt-list">
+                    <!-- JS to'ldiradi -->
+                </ul>
+            </div>
+        </div>
+    </main>
+
+    <script src="app.js"></script>
+</body>
+</html>
